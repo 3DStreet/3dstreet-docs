@@ -7,6 +7,7 @@ import Footer from '../components/Footer';
 export default function PricingPage() {
   const [billingCycle, setBillingCycle] = useState('monthly');
 
+  // Max is monthly only: it keeps its monthly price when Yearly is selected.
   const cyclePricing = {
     pro: {
       monthly: {
@@ -28,12 +29,6 @@ export default function PricingPage() {
         subtitle: 'per month',
         cycleDetail: 'billed monthly',
         buttonHref: 'https://3dstreet.app/#payment-max'
-      },
-      yearly: {
-        price: '$35',
-        subtitle: 'per month',
-        cycleDetail: 'billed yearly, $420/year',
-        buttonHref: 'https://3dstreet.app/#payment-max-annual'
       }
     }
   };
@@ -44,8 +39,10 @@ export default function PricingPage() {
       price: 'Free',
       description: 'Perfect for personal projects and exploration',
       privacy: 'public',
+      privacyLabel: 'PUBLIC',
+      privacyTitle: 'All scenes are public and remixable.',
       features: [
-        'Store unlimited scenes',
+        'Store unlimited public, remixable scenes',
         '100 MB custom asset storage',
         'Prototype street configurations',
         'Access hundreds of 3D models',
@@ -63,9 +60,13 @@ export default function PricingPage() {
       name: 'Pro',
       cycleKey: 'pro',
       description: 'For individual professionals creating street designs',
-      privacy: 'public',
+      privacy: 'private',
+      privacyLabel: 'PUBLIC · UNLISTED · ONLY ME',
+      privacyTitle: 'Keep scenes public, unlisted, or private (only you), and turn off remixing.',
       features: [
         'Everything in Free, plus:',
+        'Unlisted & private (only you) scenes',
+        'Turn off remixing on your scenes',
         'Download image snapshots without watermark',
         'Unlimited geospatial maps & location changes',
         'HD renders, AR-ready glTF & video export',
@@ -79,8 +80,10 @@ export default function PricingPage() {
     {
       name: 'Max',
       cycleKey: 'max',
-      description: 'For power users and small teams with heavy workloads',
-      privacy: 'public',
+      description: 'For power users with heavy AI rendering and storage workloads',
+      privacy: 'private',
+      privacyLabel: 'PUBLIC · UNLISTED · ONLY ME',
+      privacyTitle: 'Keep scenes public, unlisted, or private (only you), and turn off remixing.',
       features: [
         'Everything in Pro, plus:',
         <><img src="/img/token-image.png" alt="AI Token" style={{width: '16px', height: '16px', display: 'inline-block', verticalAlign: 'middle', marginRight: '4px'}} /><strong>500</strong> AI generation tokens / month</>,
@@ -90,40 +93,45 @@ export default function PricingPage() {
         'Early access to new features'
       ],
       buttonLabel: 'Go Max',
+      buttonHref: 'https://3dstreet.app/#payment-max',
+      buttonVariant: 'blue'
+    },
+    {
+      name: 'Teams',
+      price: 'Contact Us',
+      subtitle: 'seat-based annual plans',
+      description: 'For planning departments, transit agencies, and consulting firms',
+      privacy: 'private',
+      privacyLabel: 'TEAM-ONLY · UNLISTED · PUBLIC',
+      privacyTitle: 'Share private team-only scenes inside your workspace with full role and remix controls.',
+      features: [
+        'Everything in Pro or Max for every team seat',
+        'Shared team projects & private team-only scenes',
+        'One-editor-at-a-time collaboration & remix controls',
+        'Shared team asset library with pooled storage',
+        'Pooled monthly AI tokens with optional per-member caps',
+        'Owner, Manager, Member, and free Viewer roles',
+        'Invoice & PO billing available'
+      ],
+      buttonLabel: 'Contact Sales',
       buttonHref: '/contact',
       buttonVariant: 'blue'
     },
     {
-      name: 'Pro Team',
-      price: '$5,000',
-      subtitle: 'per year for up to 50 users',
-      description: 'Perfect for organizations and universities',
-      privacy: 'public',
-      features: [
-        'Everything in Pro, for teams up to 50 users',
-        'Domain-based access (organization/university email)',
-        'Monthly refilled AI Rendering tokens for each user',
-        'Unlimited geospatial feature tokens',
-        'One year license (non-renewing)',
-        'Setup support within 2 weeks'
-      ],
-      buttonLabel: 'Purchase Pro Team',
-      buttonHref: 'https://buy.stripe.com/4gM9AS6QJeqa5p3dwK1oI02',
-      buttonVariant: 'blue'
-    },
-    {
-      name: 'Pro Agency',
+      name: 'Site License & Enterprise',
       price: 'Contact Us',
-      subtitle: 'custom pricing',
-      description: 'For government and organizations requiring private data',
+      subtitle: 'domain-wide custom pricing',
+      description: 'For universities, classrooms, and large public agencies',
       privacy: 'private',
+      privacyLabel: 'TEAM-ONLY · UNLISTED · PUBLIC',
+      privacyTitle: 'Share private team-only scenes across your verified email domain.',
       features: [
-        'Everything in Pro Team, plus:',
-        'Private scenes and assets (not publicly visible)',
-        'Custom user limits',
-        'Priority support',
-        'Custom onboarding and training',
-        'Dedicated account management'
+        'Everything in Teams, plus:',
+        'Unlimited seats via verified email domain auto-join',
+        'Custom pooled monthly AI token budget & storage limit',
+        'Classroom mode (members edit only their own scenes)',
+        'Optional Copy to Personal for student portfolios',
+        'Custom onboarding, training, and dedicated support'
       ],
       buttonLabel: 'Contact Sales',
       buttonHref: '/contact',
@@ -138,7 +146,7 @@ export default function PricingPage() {
     },
     {
       question: 'What payment methods do you accept?',
-      answer: 'We accept all major credit cards (Visa, Mastercard, American Express). Invoice or custom payment options are available for Pro Team plans.'
+      answer: 'We accept all major credit cards (Visa, Mastercard, American Express). Invoice and PO billing options are available for Teams and Site License plans.'
     },
     {
       question: 'Do you offer educational discounts?',
@@ -224,7 +232,7 @@ export default function PricingPage() {
                 Start free and scale as you grow. All plans include core 3D street design features.
               </p>
 
-              {/* Billing cycle toggle (applies to Pro + Max) */}
+              {/* Billing cycle toggle (yearly applies to Pro only) */}
               <div className="st_billing_toggle_wrapper">
                 <div className="st_billing_toggle" role="tablist">
                   <button
@@ -243,7 +251,7 @@ export default function PricingPage() {
                     className={`st_toggle_button ${billingCycle === 'yearly' ? 'active' : ''}`}
                     onClick={() => setBillingCycle('yearly')}
                   >
-                    Yearly <span className="st_save_pill">Save 30%</span>
+                    Yearly <span className="st_save_pill">Save 30% on Pro</span>
                   </button>
                 </div>
               </div>
@@ -251,7 +259,7 @@ export default function PricingPage() {
               {/* Pricing Cards */}
               <div className="st_pricing_cards">
                 {plans.slice(0, 3).map((plan, index) => {
-                  const cycle = plan.cycleKey ? cyclePricing[plan.cycleKey][billingCycle] : null;
+                  const cycle = plan.cycleKey ? (cyclePricing[plan.cycleKey][billingCycle] || cyclePricing[plan.cycleKey].monthly) : null;
                   const displayPrice = cycle ? cycle.price : plan.price;
                   const displaySubtitle = cycle ? cycle.subtitle : plan.subtitle;
                   const buttonHref = cycle ? cycle.buttonHref : plan.buttonHref;
@@ -269,9 +277,9 @@ export default function PricingPage() {
                       {plan.privacy && (
                         <span
                           className={`st_privacy_badge st_privacy_${plan.privacy}`}
-                          title={plan.privacy === 'public' ? 'All user generated scenes are public and remixable.' : 'Scenes and assets are private to your organization.'}
+                          title={plan.privacyTitle}
                         >
-                          {plan.privacy.toUpperCase()}
+                          {plan.privacyLabel || plan.privacy.toUpperCase()}
                         </span>
                       )}
                       <Button
@@ -297,11 +305,11 @@ export default function PricingPage() {
                 })}
               </div>
 
-              {/* Organizations Section - Pro Team and Pro Agency */}
+              {/* Organizations Section - Teams and Site License & Enterprise */}
               <div className="st_org_section">
-                <h2 className="st_org_heading">For Organizations</h2>
+                <h2 className="st_org_heading">For Teams &amp; Organizations</h2>
                 <div className="st_org_cards">
-                  {/* Pro Team Card */}
+                  {/* Teams Card */}
                   <div className="st_pricing_card st_org_card">
                     <h3 className="st_plan_name">{plans[3].name}</h3>
                     <div className="st_plan_price">
@@ -312,9 +320,9 @@ export default function PricingPage() {
                     {plans[3].privacy && (
                       <span
                         className={`st_privacy_badge st_privacy_${plans[3].privacy}`}
-                        title={plans[3].privacy === 'public' ? 'All user generated scenes are public and remixable.' : 'Scenes and assets are private to your organization.'}
+                        title={plans[3].privacyTitle}
                       >
-                        {plans[3].privacy.toUpperCase()}
+                        {plans[3].privacyLabel || plans[3].privacy.toUpperCase()}
                       </span>
                     )}
                     <Button
@@ -344,15 +352,15 @@ export default function PricingPage() {
                         className="purple-outline-button"
                       />
                       <a
-                        href="/blog/2025/10/24/introducing-pro-team-plan-for-organizations-and-universities"
+                        href="/docs/key-features/teams"
                         className="st_team_learn_more"
                       >
-                        Learn more about Pro Team →
+                        Learn more about Teams →
                       </a>
                     </div>
                   </div>
 
-                  {/* Pro Agency Card */}
+                  {/* Site License & Enterprise Card */}
                   <div className="st_pricing_card st_org_card st_agency_card">
                     <h3 className="st_plan_name">{plans[4].name}</h3>
                     <div className="st_plan_price">
@@ -363,9 +371,9 @@ export default function PricingPage() {
                     {plans[4].privacy && (
                       <span
                         className={`st_privacy_badge st_privacy_${plans[4].privacy}`}
-                        title={plans[4].privacy === 'public' ? 'All user generated scenes are public and remixable.' : 'Scenes and assets are private to your organization.'}
+                        title={plans[4].privacyTitle}
                       >
-                        {plans[4].privacy.toUpperCase()}
+                        {plans[4].privacyLabel || plans[4].privacy.toUpperCase()}
                       </span>
                     )}
                     <Button

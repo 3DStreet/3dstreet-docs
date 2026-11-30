@@ -28,7 +28,7 @@ Keep early design options, internal reviews, and pre-release grant visuals confi
 - **Unlisted** — Anyone with the link can view it, while keeping it hidden from public feeds.
 - **Public** — Listed in the 3DStreet community feed for anyone to explore.
 
-Moving a personal scene into a team preserves its current visibility (a public scene stays public; a private scene becomes **Team only**). Owners and Managers control visibility changes, remix permissions, and embed controls on team scenes.
+Moving a personal scene into a team preserves its current visibility (a public scene stays public; a private scene becomes **Team only**). Owners and Managers control visibility changes and whether others can remix a scene (**Allow remixing** in the Share dialog).
 
 ### Shared collaboration with your group
 
@@ -62,7 +62,7 @@ Pool monthly AI generation tokens across your entire team for photorealistic sna
 Open your profile menu in 3DStreet and click **Settings**. Every team you belong to has two sections in the sidebar:
 
 - **Manage \{Team\}** — View members, invite people, change roles, adjust editing permissions, rename the team, or leave the team.
-- **Usage and billing · \{Team\}** — View your team's plan, library storage usage, shared AI token balance, and (for Owners and Managers) monthly usage per member, per-member token caps, renewal date, and a **View contract** link when attached to your account.
+- **Usage and billing · \{Team\}** — View your team's plan, library storage usage, shared AI token balance, monthly usage per member and per-member token caps (Owners and Managers), and renewal date + **View contract** link (Owners).
 
 ### Inviting teammates and joining automatically
 
