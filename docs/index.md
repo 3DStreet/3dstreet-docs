@@ -17,3 +17,5 @@ Welcome to the 3DStreet documentation.
 **You can share your creation with others, or spice it up by importing into other apps.** Take instant snapshots to share on social media, or export your entire detailed scene to use in other 3D rendering apps.
 
 **You can transform your 3D scenes into photorealistic images and short videos with [AI Rendering](./key-features/ai-rendering).** Pro subscribers get monthly AI generation tokens to render snapshots directly from the Editor or use the dedicated [AI Generator app](https://3dstreet.app/generator) for image modify, create, and video generation — all powered by frontier models from Google, Black Forest Labs, ByteDance, and others.
+
+**You can collaborate with your organization using [3DStreet Teams](./key-features/teams).** Organize work in shared team projects, keep scenes private to your group, reuse 3D models and media in a team asset library, and pool monthly AI rendering tokens across your team.
