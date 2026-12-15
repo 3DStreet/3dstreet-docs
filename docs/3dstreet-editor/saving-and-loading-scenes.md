@@ -8,6 +8,10 @@ sidebar_position: 5
 
 You can save and load scenes with a 3DStreet Cloud account. So that you don't have to create a new password, and so that we don't have to store it, we use a third-party provider Google Sign-in for account access.
 
+## Who can open your scenes
+
+Scenes you save are public by default. With Pro you can make a scene unlisted or private. See [Sharing and Privacy](./sharing-and-privacy.md).
+
 ## File export options
 In addition to saving and sharing files with 3DStreet Cloud, you can instantly export your 3DStreet scene as a downloadable file in your browser.
 

@@ -41,7 +41,7 @@ Click any custom asset's thumbnail in the Assets panel to open its **details mod
 
 ### Visibility
 
-Each asset has a visibility setting that controls who can see it. New uploads default to **public**. You can change an asset between **public** and **private** from its details modal at any time.
+Only you can browse your asset library. Anyone who can open a scene can also load the assets used in it. To control that, choose who can open the scene: see [Sharing and Privacy](/docs/3dstreet-editor/sharing-and-privacy).
 
 ## Storage and quotas
 
